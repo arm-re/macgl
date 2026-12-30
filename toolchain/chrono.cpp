@@ -1,3 +1,6 @@
+// Adapted from libc++, part of the LLVM Project.
+// SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+
 #include "chrono"
 #include <mach/mach_time.h>
 #include <sys/time.h>

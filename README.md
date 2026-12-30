@@ -22,7 +22,9 @@ MacGL brings back hardware-accelerated OpenGL, restoring smooth UI rendering, Mi
 
 Make sure your host runs QEMU with `virtio-vga-gl` and virglrenderer enabled.
 
-Download `MacGL.pkg` from the [releases page](https://github.com/sonodima/MacGL/releases), run it inside the guest, and reboot. The same installer works across all supported OS versions.
+Download `MacGL.pkg` from the [releases page](https://github.com/arm-re/macgl/releases), run it inside the guest, and reboot. The same installer works across all supported OS versions.
+
+On 10.6 and 10.7, boot the 64-bit kernel _(add `arch=x86_64` to your boot-args)_: the kext has no 32-bit version.
 
 Because the kext is unsigned, you'll need a few workarounds depending on your macOS version:
 
@@ -49,3 +51,9 @@ To publish a release, push the commit to release, then run `mise run release 0.2
 ## Limitations
 
 Aux buffers (`kCGLPFAAuxBuffers`, `APPLE_aux_depth_stencil`) are not supported, since Mesa 21.3 no longer has them.
+
+Multisampled windows (`kCGLPFASamples`) are not supported either; multisampled framebuffer objects are.
+
+## Third-party software
+
+MacGL is built on [Mesa](https://www.mesa3d.org) and includes other open source code: see [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt).

@@ -27,6 +27,7 @@ find "$OUT/kext" -type f -exec chmod 644 {} +
 xcrun lipo -create "$BUILD"/mesa-{x86_64,i386}/$FRONTEND/GLEngine.bundle -output "$OUT/engine/GLEngine"
 chmod 755 "$OUT/engine/GLEngine"
 install -m 755 "$BUILD/kext-x86_64/macgl-display" "$SRC/Uninstall MacGL.command" "$OUT/support/"
+install -m 644 "$ROOT/THIRD-PARTY-NOTICES.txt" "$OUT/support/"
 install -m 644 "$ROOT/kext/agent/org.macgl.display.plist" "$OUT/agent/"
 install -m 755 "$SRC"/engine-scripts/* "$BUILD/mesa-x86_64/$FRONTEND/macgl-dispatch-entries" "$OUT/engine-scripts/"
 
